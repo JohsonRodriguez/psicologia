@@ -1,0 +1,6 @@
+[Unit]
+Description=Respaldo de Bienestar Estudiantil
+
+[Service]
+Type=oneshot
+ExecStart=/home/johnson/proyectos/psicologia/deploy/backup-bienestar.sh

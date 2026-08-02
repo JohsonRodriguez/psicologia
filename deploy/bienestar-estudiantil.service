@@ -1,0 +1,24 @@
+[Unit]
+Description=Bienestar Estudiantil - Next.js
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/johnson/proyectos/psicologia
+Environment=NODE_ENV=production
+Environment=HOSTNAME=127.0.0.1
+Environment=PORT=3001
+EnvironmentFile=/home/johnson/proyectos/psicologia/.env.production.local
+ExecStart=/home/johnson/.nvm/versions/node/v24.18.1/bin/node /home/johnson/proyectos/psicologia/node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 3001
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=20
+KillSignal=SIGTERM
+SuccessExitStatus=143
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+
+[Install]
+WantedBy=default.target
